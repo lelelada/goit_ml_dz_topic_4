@@ -1,6 +1,8 @@
 import pandas as pd
 import numpy as np
 import plotly.express as px
+#px.renderers.default = "browser"
+
 from sklearn.datasets import fetch_california_housing
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
@@ -13,6 +15,7 @@ from prophet import Prophet
 housing = fetch_california_housing()
 df = pd.DataFrame(housing.data, columns=housing.feature_names)
 df['MedHouseVal'] = housing.target
+print(df.head())
 
 print(f"Початкова кількість записів: {df.shape[0]}")
 
@@ -40,7 +43,11 @@ fig = px.imshow(
     title="Матриця кореляції після очистки від викидів",
     color_continuous_scale='RdBu_r'
 )
-fig.show()
+#fig.show(renderer="browser")
+
+# Збереження у файл та автоматичне відкриття
+fig.write_html('temp_plot.html')
+#webbrowser.open('file://' + os.path.realpath('temp_plot.html'))
 
 # Аналіз: AveRooms та AveBedrms мають надвисоку кореляцію (зазвичай > 0.8).
 # Видаляємо AveBedrms для уникнення мультиколінеарності.
